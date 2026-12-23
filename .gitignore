@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.venv/
+.env
+transfers.db
+chroma_db/
+.pytest_cache/
+.coverage
+app/data/*.db
+logs/*.jsonl
+web/node_modules/
+web/dist/
+web1/node_modules/

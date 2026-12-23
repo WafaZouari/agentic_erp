@@ -1,0 +1,41 @@
+services:
+  mcp-clerk:
+    build: .
+    command: python -m mcp_servers.erp_server
+    environment:
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: 8000
+      ERP_ROLE: clerk
+      ERP_DB: /data/erp.db
+      OLLAMA_HOST: http://host.docker.internal:11434
+    volumes:
+      - erp-data:/data
+
+  mcp-manager:
+    build: .
+    command: python -m mcp_servers.erp_server
+    environment:
+      MCP_HOST: 0.0.0.0
+      MCP_PORT: 8000
+      ERP_ROLE: manager
+      ERP_DB: /data/erp.db
+      OLLAMA_HOST: http://host.docker.internal:11434
+    volumes:
+      - erp-data:/data
+
+  api:
+    build: .
+    command: uvicorn api.server:app --host 0.0.0.0 --port 8001
+    environment:
+      MCP_SERVER_URL_CLERK: http://mcp-clerk:8000/mcp
+      MCP_SERVER_URL_MANAGER: http://mcp-manager:8000/mcp
+      OLLAMA_HOST: http://host.docker.internal:11434
+      OLLAMA_MODEL: qwen2.5:3b
+    ports:
+      - "127.0.0.1:8001:8001"
+    depends_on:
+      - mcp-clerk
+      - mcp-manager
+
+volumes:
+  erp-data:

@@ -1,0 +1,4 @@
+{
+  "O-1001": {"customer": "Client A", "lines": [{"product_id": "P-100", "quantity": 10}, {"product_id": "P-200", "quantity": 30}]},
+  "O-1002": {"customer": "Client B", "lines": [{"product_id": "P-300", "quantity": 45}]}
+}
